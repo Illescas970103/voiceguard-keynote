@@ -125,8 +125,8 @@ button:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
 <section class="s"><div class="c">
   <h2 class="t2 r">¿Puedes notar la diferencia?</h2>
   <div class="ondas r" style="--d:1">
-    <figure><svg id="onda1" viewBox="0 0 400 160" preserveAspectRatio="none" aria-label="Onda de una voz real"></svg><figcaption>Una voz real</figcaption></figure>
-    <figure><svg id="onda2" viewBox="0 0 400 160" preserveAspectRatio="none" aria-label="Onda de una voz clonada"></svg><figcaption>Una voz clonada con IA</figcaption></figure>
+    <figure><svg id="onda1" viewBox="0 0 400 160" preserveAspectRatio="none" aria-label="Onda de una voz real"></svg><figcaption>Voz humana · grabación real</figcaption></figure>
+    <figure><svg id="onda2" viewBox="0 0 400 160" preserveAspectRatio="none" aria-label="Onda de una voz clonada"></svg><figcaption>Voz clonada con IA · grabación real</figcaption></figure>
   </div>
   <p class="sub r" style="--d:3">El agente tampoco.</p>
 </div></section>
@@ -302,18 +302,17 @@ let x0 = null;
 document.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive:true});
 document.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 60) ir(i + (dx < 0 ? 1 : -1)); x0 = null; });
 
-/* dos ondas casi idénticas: la diferencia no se ve a simple vista */
-function onda(id, semilla, color){
-  let s = semilla; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
-  let h = '', sil = 0;
-  for (let k = 0; k < 66; k++){
-    if (k % 7 === 0) sil = .3 + rnd() * .7;
-    const a = Math.max(3, 70 * sil * (.4 + rnd() * .6) * ((k % 23) > 19 ? .12 : 1));
-    h += `<rect x="${k * 6.06}" y="${80 - a}" width="3.4" height="${a * 2}" rx="1.7" fill="${color}" style="animation-delay:${(k % 11) * -0.14}s"/>`;
-  }
-  $(id).innerHTML = h;
+/* formas de onda REALES (energía por tramo, normalizada) de dos grabaciones de prueba de ASVspoof 2019:
+   LA_E_2714189 (voz humana, 2.9 s) y LA_E_8197803 (voz clonada, 2.3 s), sin el silencio inicial y final */
+const REAL = [0.004,0.569,0.777,0.524,0.462,1.0,0.952,0.213,0.021,0.076,0.254,0.078,0.012,0.516,0.698,0.532,0.444,0.269,0.161,0.163,0.038,0.118,0.327,0.546,0.234,0.116,0.289,0.261,0.297,0.096,0.054,0.067,0.192,0.517,0.514,0.346,0.151,0.053,0.049,0.172,0.188,0.009,0.188,0.164,0.015,0.312,0.313,0.277,0.172,0.256,0.223,0.24,0.113,0.112,0.096,0.226,0.224,0.157,0.088,0.179,0.215,0.219,0.189,0.097,0.009,0.004];
+const CLON = [0.003,0.214,0.379,0.079,0.033,0.034,0.242,0.402,1.0,0.862,0.212,0.536,0.505,0.106,0.08,0.682,0.768,0.324,0.264,0.017,0.034,0.262,0.219,0.025,0.034,0.235,0.608,0.667,0.512,0.223,0.281,0.317,0.149,0.333,0.558,0.807,0.774,0.575,0.457,0.127,0.099,0.209,0.275,0.246,0.066,0.278,0.478,0.238,0.007,0.098,0.178,0.206,0.183,0.144,0.12,0.015,0.012,0.017,0.094,0.402,0.417,0.373,0.309,0.204,0.106,0.053];
+function onda(id, datos, color){
+  $(id).innerHTML = datos.map((v, k) => {
+    const a = Math.max(2, 74 * Math.pow(v, .7));        // raíz suave para que los tramos bajos se alcancen a ver
+    return `<rect x="${k * 6.06}" y="${80 - a}" width="3.4" height="${a * 2}" rx="1.7" fill="${color}" style="animation-delay:${(k % 11) * -0.14}s"/>`;
+  }).join('');
 }
-onda('onda1', 11, '#f5f5f7'); onda('onda2', 11, '#f5f5f7');
+onda('onda1', REAL, '#f5f5f7'); onda('onda2', CLON, '#f5f5f7');
 
 
 /* demo de la consola */
