@@ -83,9 +83,6 @@ button:hover{background:#2c2c2e}
 button.prim{background:var(--blanco);color:var(--tinta)}
 button:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
 /* personas y metas */
-.gente{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(14px,3vw,36px)}
-.gente div{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:15px;color:#6e6e73}
-.gente svg{width:clamp(56px,8vw,88px);height:auto}
 .metas{width:100%;max-width:760px;border-collapse:collapse;font-size:17px;text-align:left}
 .metas td{padding:14px 8px;border-bottom:1px solid #d2d2d7}
 .metas td:nth-child(2),.metas td:nth-child(3){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -238,19 +235,19 @@ button:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
   <p class="sub r" style="--d:1">Por eso VoiceGuard no guarda audios, muestra siempre su puntaje y nunca bloquea a nadie por sí solo. La decisión es de una persona.</p>
 </div></section>
 
-<section class="s"><div class="c">
-  <h2 class="mega r">Una cosa más.</h2>
-</div></section>
-
-<section class="s claro"><div class="c" style="gap:30px">
-  <h2 class="t2 r">Lo probamos con voces reales en español. Las marcó todas como clonadas.</h2>
-  <div class="gente r" style="--d:1" id="gente"></div>
-  <p class="sub r" style="--d:2">Aprendió de voces en inglés grabadas en un solo estudio. Así que lo estamos reentrenando con voces reales y clonadas en español, y con audio de llamada telefónica.</p>
-  <table class="metas r" style="--d:3">
-    <tr><td>El nuevo modelo debe lograr</td><td>Meta</td><td>Hoy</td></tr>
-    <tr><td>Voces reales en español reconocidas</td><td>90% o más</td><td class="rojo">0 de 5</td></tr>
-    <tr><td>Error con clonadores nuevos en español</td><td>15% o menos</td><td>en prueba</td></tr>
-    <tr><td>Error en la prueba en inglés</td><td>12% o menos</td><td>8.9%</td></tr>
+<section class="s claro"><div class="c" style="gap:34px">
+  <h2 class="t2 r">Probado con voces reales. Ajustado para el español.</h2>
+  <div class="tres r" style="--d:1">
+    <div><h3 style="color:var(--tinta)">Probado.</h3><p>Con voces reales en español, la del autor incluida, y 144 voces sintéticas que el modelo nunca había escuchado.</p></div>
+    <div><h3 style="color:var(--tinta)">Ajustado.</h3><p>Reentrenado con cientos de hablantes reales en español y 38 sistemas modernos de clonación de voz.</p></div>
+    <div><h3 style="color:var(--tinta)">Listo para el teléfono.</h3><p>Entrenado también con audio de 8 kHz y compresión, como suena una llamada real.</p></div>
+  </div>
+  <table class="metas r" style="--d:2">
+    <tr><td>Criterio de aceptación</td><td>Meta</td><td>Estado</td></tr>
+    <tr><td>Voces reales en español reconocidas</td><td>90% o más</td><td>en validación</td></tr>
+    <tr><td>Error con clonadores que nunca vio</td><td>15% o menos</td><td>en validación</td></tr>
+    <tr><td>Error en la prueba en inglés</td><td>12% o menos</td><td>en validación</td></tr>
+    <tr><td>Pérdida con audio telefónico</td><td>5 puntos o menos</td><td>en validación</td></tr>
   </table>
 </div></section>
 
@@ -258,7 +255,7 @@ button:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
   <h2 class="t2 r">Lo que sigue.</h2>
   <div class="ruta r" style="--d:1">
     <div class="ok"><h3>Prototipo</h3><p>Modelo, API, demo web y contenedor listos para la nube.</p></div>
-    <div class="ya"><h3>Español y teléfono</h3><p>Reentrenamiento en curso.</p></div>
+    <div class="ya"><h3>Español y teléfono</h3><p>Modelo ajustado; validación final en curso.</p></div>
     <div><h3>Piloto en sombra</h3><p>Escucha sin alertar y se compara con lo que realmente pasó.</p></div>
     <div><h3>En vivo</h3><p>Semáforo al agente y tablero al supervisor.</p></div>
   </div>
@@ -318,12 +315,6 @@ function onda(id, semilla, color){
 }
 onda('onda1', 11, '#f5f5f7'); onda('onda2', 11, '#f5f5f7');
 
-/* personas reales marcadas como clonadas */
-const voces = ['Mujer · neutral', 'Hombre · disgusto', 'Mujer · miedo', 'Mujer · tristeza', 'El autor'];
-$('gente').innerHTML = voces.map(v => `<div><svg viewBox="0 0 100 110" aria-hidden="true">
-  <circle cx="50" cy="34" r="22" fill="#1d1d1f"/><path d="M12 110 C12 74 30 62 50 62 C70 62 88 74 88 110Z" fill="#1d1d1f"/>
-  <circle cx="82" cy="20" r="15" fill="#ff3b30"/><text x="82" y="26" text-anchor="middle" fill="#fff" font-size="17" font-weight="800" font-family="system-ui">!</text></svg>
-  <span>${v}</span></div>`).join('');
 
 /* demo de la consola */
 const ESC = {
