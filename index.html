@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VoiceGuard · Keynote</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  keynote de producto: una idea por lámina, mucho aire, frases cortas
+   IDEA   el lanzamiento de VoiceGuard como si fuera un producto, con su "una cosa más"
+   PICTURE el producto en pantalla (laptop con la consola del agente) y dos ondas idénticas
+   COLOUR negro puro y blanco #f5f5f7, gris #86868b, rojo alerta #ff3b30, verde #30d158, degradado solo en el nombre
+   TYPE   SF Pro del sistema en Mac, Inter como respaldo
+   LAYOUT texto centrado y grande; números como protagonistas; en teléfono todo apilado */
+:root{--negro:#000;--blanco:#f5f5f7;--tinta:#1d1d1f;--gris:#86868b;--gris2:#424245;--rojo:#ff3b30;--verde:#30d158;--ambar:#ffb340;--azul:#2997ff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:#000;color:var(--blanco);font:19px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+.deck{position:fixed;inset:0}
+.s{position:absolute;inset:0;overflow-y:auto;display:grid;place-items:center;text-align:center;visibility:hidden;opacity:0;transition:opacity .7s ease,visibility .7s;
+  padding:max(56px,env(safe-area-inset-top,0px)) max(6vw,16px,env(safe-area-inset-right,0px)) 88px max(6vw,16px,env(safe-area-inset-left,0px));background:#000}
+.s.claro{background:var(--blanco);color:var(--tinta)}
+.s.on{visibility:visible;opacity:1}
+.c{width:100%;max-width:1100px;display:flex;flex-direction:column;align-items:center;gap:22px}
+.r{opacity:0;transform:translateY(24px) scale(.985)}
+.s.on .r{animation:sube 1s cubic-bezier(.2,.7,.1,1) both;animation-delay:calc(var(--d,0) * 180ms + 150ms)}
+@keyframes sube{to{opacity:1;transform:none}}
+.mega{font-size:clamp(56px,11vw,150px);font-weight:700;letter-spacing:-.045em;line-height:.95}
+.t1{font-size:clamp(40px,6.6vw,88px);font-weight:700;letter-spacing:-.035em;line-height:1.02;max-width:16ch}
+.t2{font-size:clamp(30px,4.4vw,56px);font-weight:700;letter-spacing:-.03em;line-height:1.06;max-width:20ch}
+.sub{font-size:clamp(19px,2vw,26px);color:var(--gris);font-weight:500;letter-spacing:-.01em;max-width:34ch;line-height:1.3}
+.claro .sub{color:#6e6e73}
+.grad{background:linear-gradient(95deg,#ff375f 0%,#ff6a3d 45%,#ffb340 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rojo{color:var(--rojo)}.verde{color:var(--verde)}.gris{color:var(--gris)}
+.num{font-size:clamp(64px,10vw,132px);font-weight:700;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,6vw,96px);width:100%}
+.dos .sub{margin:10px auto 0}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,56px);width:100%;text-align:left}
+.tres h3{font-size:clamp(26px,2.8vw,36px);font-weight:700;letter-spacing:-.025em}
+.tres p{color:var(--gris);font-size:17px;margin-top:10px}
+.tres small{display:block;margin-top:12px;font-size:14px;color:var(--gris2)}
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;width:100%;text-align:left}
+.tile{background:#161617;border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:10px;min-height:230px}
+.tile.ancho{grid-column:span 2}
+.tile b{font-size:clamp(24px,2.4vw,32px);letter-spacing:-.025em;line-height:1.1}
+.tile p{color:var(--gris);font-size:16px}
+.tile .pill{align-self:flex-start;font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;background:#2a1414;color:var(--rojo)}
+.tile .pill.az{background:#10223a;color:var(--azul)}
+.tile .ic{margin-top:auto;height:60px}
+/* ondas */
+.ondas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,5vw,70px);width:100%}
+.ondas figure{margin:0}
+.ondas svg{width:100%;height:clamp(120px,20vh,190px);display:block}
+.ondas figcaption{color:var(--gris);font-size:17px;margin-top:12px;font-weight:500}
+.ondas rect{transform-box:fill-box;transform-origin:center;animation:late 1.6s ease-in-out infinite}
+@keyframes late{50%{transform:scaleY(.55)}}
+/* laptop */
+.laptop{width:min(940px,100%)}
+.pantalla{background:#0b0b0c;border:12px solid #2b2b2e;border-bottom-width:18px;border-radius:22px 22px 10px 10px;aspect-ratio:16/10;overflow:hidden;text-align:left;box-shadow:0 0 0 1px #3a3a3d inset}
+.base{height:16px;margin:0 -5%;background:linear-gradient(#cfd0d4,#8e8f94);border-radius:0 0 18px 18px}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);font-size:clamp(11px,1.3vw,15px);color:#e8e8ed}
+.barra{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid #222;color:var(--gris);font-size:.9em}
+.barra i{width:10px;height:10px;border-radius:50%;background:#3a3a3c;display:inline-block}
+.cuerpo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);min-height:0}
+.trans{overflow-y:auto;padding:14px 16px;border-right:1px solid #222;scroll-behavior:smooth}
+.msg{padding:7px 0;border-bottom:1px solid #1c1c1e;animation:sube .45s both}
+.msg small{display:block;font-size:.8em;color:var(--gris);font-weight:600}
+.msg.cliente small{color:var(--azul)}
+.panel{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.semaforo{border-radius:12px;padding:10px 12px;font-weight:700;background:#1c1c1e;transition:background .4s,color .4s}
+.semaforo.rojo{background:var(--rojo);color:#fff}.semaforo.ambar{background:var(--ambar);color:#1d1d1f}.semaforo.verde{background:var(--verde);color:#062b12}
+.med{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:8px;align-items:center}
+.med .b{height:8px;border-radius:9px;background:#2c2c2e;overflow:hidden}
+.med .b i{display:block;height:100%;width:0;border-radius:9px;background:var(--gris);transition:width .8s ease,background .4s}
+.med em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--gris)}
+.sug{margin-top:auto;border-top:1px solid #222;padding-top:10px;color:#c7c7cc}
+.botones{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+button{font:inherit;font-size:16px;font-weight:600;padding:12px 22px;min-height:44px;border-radius:99px;border:0;background:#1d1d1f;color:var(--blanco);cursor:pointer}
+button:hover{background:#2c2c2e}
+button.prim{background:var(--blanco);color:var(--tinta)}
+button:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+/* personas y metas */
+.gente{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(14px,3vw,36px)}
+.gente div{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:15px;color:#6e6e73}
+.gente svg{width:clamp(56px,8vw,88px);height:auto}
+.metas{width:100%;max-width:760px;border-collapse:collapse;font-size:17px;text-align:left}
+.metas td{padding:14px 8px;border-bottom:1px solid #d2d2d7}
+.metas td:nth-child(2),.metas td:nth-child(3){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.metas tr:first-child td{color:#6e6e73;font-size:14px;font-weight:600}
+.ruta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;text-align:left;position:relative}
+.ruta div{padding:28px 16px 0 0;position:relative;border-top:2px solid #2c2c2e}
+.ruta div:before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:#2c2c2e}
+.ruta .ok{border-color:var(--verde)}.ruta .ok:before{background:var(--verde)}
+.ruta .ya{border-top-color:var(--ambar)}.ruta .ya:before{background:var(--ambar);box-shadow:0 0 0 6px #ffb34033}
+.ruta h3{font-size:22px;letter-spacing:-.02em}
+.ruta p{color:var(--gris);font-size:16px;margin-top:6px}
+.firma{color:var(--gris);font-size:16px}
+/* pie */
+.pie{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;gap:14px;
+  padding:12px max(6vw,16px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(6vw,16px,env(safe-area-inset-left,0px));mix-blend-mode:difference}
+.pie button{background:transparent;color:#fff;min-height:34px;padding:4px 10px;font-size:15px}
+.prog{flex:1;height:2px;background:#ffffff33;border-radius:2px}
+.prog i{display:block;height:100%;width:0;background:#fff;transition:width .4s}
+.pie span{color:#fff;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;opacity:.7}
+@media(max-width:820px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.tres,.ruta{grid-template-columns:minmax(0,1fr)}.ruta div{border-top:0;border-left:2px solid #2c2c2e;padding:0 0 22px 22px}.ruta div:before{top:0;left:-8px}.ruta .ok{border-left-color:var(--verde)}.ruta .ya{border-left-color:var(--ambar)}}
+@media(max-width:640px){.dos,.ondas{grid-template-columns:minmax(0,1fr)}.bento{grid-template-columns:minmax(0,1fr)}.tile.ancho{grid-column:auto}.tile{min-height:0}
+  .pantalla{aspect-ratio:auto;height:520px;border-width:8px}.cuerpo{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}.trans{border-right:0;border-bottom:1px solid #222}.base{display:none}}
+@media(prefers-reduced-motion:reduce){.s{transition:none}.s.on .r,.msg,.ondas rect{animation:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<main class="deck">
+
+<section class="s"><div class="c">
+  <h1 class="mega grad r">VoiceGuard</h1>
+  <p class="sub r" style="--d:1">Prototipo de detección de fraude por clonación de voz en llamadas</p>
+  <p class="firma r" style="--d:2;margin-top:28px">Luis Alfredo Illescas Sánchez · Proyecto final del Módulo 5</p>
+</div></section>
+
+<section class="s"><div class="c">
+  <h2 class="t1 r">Hoy, una voz se puede copiar.</h2>
+  <p class="sub r" style="--d:1">Bastan unos segundos de audio: un video, un mensaje de voz, una llamada anterior.</p>
+</div></section>
+
+<section class="s"><div class="c">
+  <h2 class="t2 r">¿Puedes notar la diferencia?</h2>
+  <div class="ondas r" style="--d:1">
+    <figure><svg id="onda1" viewBox="0 0 400 160" preserveAspectRatio="none" aria-label="Onda de una voz real"></svg><figcaption>Una voz real</figcaption></figure>
+    <figure><svg id="onda2" viewBox="0 0 400 160" preserveAspectRatio="none" aria-label="Onda de una voz clonada"></svg><figcaption>Una voz clonada con IA</figcaption></figure>
+  </div>
+  <p class="sub r" style="--d:3">El agente tampoco.</p>
+</div></section>
+
+<section class="s claro"><div class="c">
+  <h2 class="t1 r">Escucha a una persona convincente.</h2>
+  <h2 class="t1 r rojo" style="--d:2">Y autoriza la transferencia.</h2>
+</div></section>
+
+<section class="s"><div class="c">
+  <p class="sub r">Presentamos</p>
+  <h2 class="mega grad r" style="--d:1">VoiceGuard.</h2>
+  <p class="sub r" style="--d:2">Escucha cada llamada y avisa cuando una voz pudo ser creada con IA.</p>
+</div></section>
+
+<section class="s"><div class="c">
+  <div class="laptop r">
+    <div class="pantalla"><div class="app">
+      <div class="barra"><i></i><i></i><i></i><span style="margin-left:8px">Consola del agente · llamada 4 812</span></div>
+      <div class="cuerpo">
+        <div class="trans">
+          <div class="msg"><small>Agente</small>Banco, buenas tardes. ¿En qué le ayudo?</div>
+          <div class="msg cliente"><small>Cliente · analizado</small>Soy el titular. Necesito una transferencia urgente.</div>
+          <div class="msg"><small>Agente</small>¿A qué cuenta desea transferir?</div>
+          <div class="msg cliente"><small>Cliente · analizado</small>A una cuenta nueva. Cuarenta y cinco mil pesos.</div>
+        </div>
+        <div class="panel">
+          <div class="semaforo rojo">Posible voz sintética</div>
+          <div class="med"><span>Voz sintética</span><div class="b"><i style="width:93%;background:var(--rojo)"></i></div><em>93%</em></div>
+          <div class="med"><span>Frustración</span><div class="b"><i style="width:18%"></i></div><em>18%</em></div>
+          <p class="sug">No autorizar solo por voz. Enviar código de verificación a la app.</p>
+        </div>
+      </div>
+    </div></div>
+    <div class="base"></div>
+  </div>
+  <p class="sub r" style="--d:2">Una alerta clara, en la pantalla que el agente ya usa.</p>
+</div></section>
+
+<section class="s"><div class="c">
+  <p class="num r">0.25 s</p>
+  <p class="sub r" style="--d:1">para analizar un fragmento de voz. Mientras el cliente sigue hablando.</p>
+</div></section>
+
+<section class="s"><div class="c">
+  <h2 class="t2 r">Pruébalo.</h2>
+  <div class="botones r" style="--d:1">
+    <button class="prim" data-esc="fraude">Intento de fraude</button>
+    <button data-esc="frustracion">Cliente frustrado</button>
+    <button data-esc="normal">Llamada normal</button>
+  </div>
+  <div class="laptop r" style="--d:2">
+    <div class="pantalla"><div class="app">
+      <div class="barra"><i></i><i></i><i></i><span style="margin-left:8px" id="d-titulo">Consola del agente · elige un escenario</span></div>
+      <div class="cuerpo">
+        <div class="trans" id="trans"></div>
+        <div class="panel">
+          <div class="semaforo" id="sem">Esperando llamada</div>
+          <div class="med"><span>Voz sintética</span><div class="b"><i id="m-voz"></i></div><em id="v-voz">–</em></div>
+          <div class="med"><span>Frustración</span><div class="b"><i id="m-fru"></i></div><em id="v-fru">–</em></div>
+          <div class="med"><span>Neutral</span><div class="b"><i id="m-neu"></i></div><em id="v-neu">–</em></div>
+          <p class="sug" id="sug">Las sugerencias aparecen aquí.</p>
+        </div>
+      </div>
+    </div></div>
+    <div class="base"></div>
+  </div>
+  <p class="firma r" style="--d:3;font-size:14px">Llamadas y puntajes de ejemplo para mostrar el flujo.</p>
+</div></section>
+
+<section class="s"><div class="c" style="gap:48px">
+  <h2 class="t2 r">Cómo escucha.</h2>
+  <div class="tres">
+    <div class="r" style="--d:1"><h3>Oye.</h3><p>Un modelo que ya escuchó cientos de horas de habla convierte la voz en rasgos de timbre y textura.</p><small>wav2vec2 de Meta · capa 6 de 12</small></div>
+    <div class="r" style="--d:2"><h3>Recuerda.</h3><p>Una red con memoria sigue esos rasgos en el tiempo, hacia adelante y hacia atrás.</p><small>Red recurrente bidireccional (BiGRU)</small></div>
+    <div class="r" style="--d:3"><h3>Avisa.</h3><p>Da un puntaje de riesgo y lo convierte en una acción para el agente.</p><small>Umbral calibrado en validación</small></div>
+  </div>
+</div></section>
+
+<section class="s"><div class="c">
+  <p class="num r"><span class="gris">28%</span> → <span class="grad">9%</span></p>
+  <p class="sub r" style="--d:1">de error al detectar voces clonadas, al cambiar a un oído preentrenado.</p>
+</div></section>
+
+<section class="s"><div class="c" style="gap:44px">
+  <div class="dos">
+    <div class="r"><p class="num">1.9%</p><p class="sub">de error con técnicas de clonación que ya conocía.</p></div>
+    <div class="r" style="--d:1"><p class="num">8.9%</p><p class="sub">con técnicas que en su mayoría nunca había escuchado.</p></div>
+  </div>
+</div></section>
+
+<section class="s"><div class="c" style="gap:36px">
+  <h2 class="t2 r">Para cada momento en que una voz vale dinero.</h2>
+  <div class="bento r" style="--d:1">
+    <div class="tile ancho"><span class="pill">Banca</span><b>Transferencias, cambios de datos y desbloqueos.</b><p>Con riesgo alto, nada se autoriza solo por voz.</p></div>
+    <div class="tile"><span class="pill">Telecom</span><b>Cambio de SIM.</b><p>La puerta de entrada al robo de cuentas.</p></div>
+    <div class="tile"><span class="pill">Seguros</span><b>Reclamos.</b><p>Revisión manual antes de pagar.</p></div>
+    <div class="tile"><span class="pill az">Prevención de fraude</span><b>Una capa más.</b><p>Se suma a OTP y biometría, con registro de cada alerta.</p></div>
+    <div class="tile ancho"><span class="pill az">Calidad</span><b>Y también escucha cómo se siente el cliente.</b><p>Frustración, neutral u otra emoción en todas las llamadas, no solo en una muestra.</p></div>
+    <div class="tile"><span class="pill az">Emoción en español</span><b>F1 0.83</b><p>Con 230 audios en español.</p></div>
+  </div>
+</div></section>
+
+<section class="s claro"><div class="c">
+  <h2 class="t1 r">La voz es un dato personal.</h2>
+  <p class="sub r" style="--d:1">Por eso VoiceGuard no guarda audios, muestra siempre su puntaje y nunca bloquea a nadie por sí solo. La decisión es de una persona.</p>
+</div></section>
+
+<section class="s"><div class="c">
+  <h2 class="mega r">Una cosa más.</h2>
+</div></section>
+
+<section class="s claro"><div class="c" style="gap:30px">
+  <h2 class="t2 r">Lo probamos con voces reales en español. Las marcó todas como clonadas.</h2>
+  <div class="gente r" style="--d:1" id="gente"></div>
+  <p class="sub r" style="--d:2">Aprendió de voces en inglés grabadas en un solo estudio. Así que lo estamos reentrenando con voces reales y clonadas en español, y con audio de llamada telefónica.</p>
+  <table class="metas r" style="--d:3">
+    <tr><td>El nuevo modelo debe lograr</td><td>Meta</td><td>Hoy</td></tr>
+    <tr><td>Voces reales en español reconocidas</td><td>90% o más</td><td class="rojo">0 de 5</td></tr>
+    <tr><td>Error con clonadores nuevos en español</td><td>15% o menos</td><td>en prueba</td></tr>
+    <tr><td>Error en la prueba en inglés</td><td>12% o menos</td><td>8.9%</td></tr>
+  </table>
+</div></section>
+
+<section class="s"><div class="c" style="gap:52px">
+  <h2 class="t2 r">Lo que sigue.</h2>
+  <div class="ruta r" style="--d:1">
+    <div class="ok"><h3>Prototipo</h3><p>Modelo, API, demo web y contenedor listos para la nube.</p></div>
+    <div class="ya"><h3>Español y teléfono</h3><p>Reentrenamiento en curso.</p></div>
+    <div><h3>Piloto en sombra</h3><p>Escucha sin alertar y se compara con lo que realmente pasó.</p></div>
+    <div><h3>En vivo</h3><p>Semáforo al agente y tablero al supervisor.</p></div>
+  </div>
+</div></section>
+
+<section class="s"><div class="c">
+  <h2 class="mega grad r">VoiceGuard.</h2>
+  <p class="t2 r" style="--d:1">Cada llamada, escuchada.</p>
+  <p class="sub r" style="--d:2">Gracias.</p>
+  <p class="firma r" style="--d:3;margin-top:20px">Luis Alfredo Illescas Sánchez · Proyecto final del Módulo 5</p>
+</div></section>
+
+</main>
+<nav class="pie" aria-label="Navegación">
+  <button id="ant" aria-label="Anterior">←</button>
+  <div class="prog"><i id="prog"></i></div>
+  <span id="cont"></span>
+  <button id="sig" aria-label="Siguiente">→</button>
+  <button id="pc">Pantalla completa</button>
+</nav>
+<script>
+{
+const $ = id => document.getElementById(id);
+const S = [...document.querySelectorAll('.s')];
+let i = 0;
+function ir(n){
+  i = Math.max(0, Math.min(S.length - 1, n));
+  S.forEach((s, k) => s.classList.toggle('on', k === i));
+  $('prog').style.width = ((i + 1) / S.length * 100) + '%';
+  $('cont').textContent = (i + 1) + ' / ' + S.length;
+  history.replaceState(null, '', '#' + (i + 1));
+}
+const completa = () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch(e) {} };
+$('ant').onclick = () => ir(i - 1); $('sig').onclick = () => ir(i + 1); $('pc').onclick = completa;
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'BUTTON' && (e.key === ' ' || e.key === 'Enter')) return;
+  if (['ArrowRight','PageDown',' '].includes(e.key)) { e.preventDefault(); ir(i + 1); }
+  if (['ArrowLeft','PageUp'].includes(e.key)) { e.preventDefault(); ir(i - 1); }
+  if (e.key === 'Home') ir(0);
+  if (e.key === 'End') ir(S.length - 1);
+  if (e.key === 'f' || e.key === 'F') completa();
+});
+let x0 = null;
+document.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive:true});
+document.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 60) ir(i + (dx < 0 ? 1 : -1)); x0 = null; });
+
+/* dos ondas casi idénticas: la diferencia no se ve a simple vista */
+function onda(id, semilla, color){
+  let s = semilla; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+  let h = '', sil = 0;
+  for (let k = 0; k < 66; k++){
+    if (k % 7 === 0) sil = .3 + rnd() * .7;
+    const a = Math.max(3, 70 * sil * (.4 + rnd() * .6) * ((k % 23) > 19 ? .12 : 1));
+    h += `<rect x="${k * 6.06}" y="${80 - a}" width="3.4" height="${a * 2}" rx="1.7" fill="${color}" style="animation-delay:${(k % 11) * -0.14}s"/>`;
+  }
+  $(id).innerHTML = h;
+}
+onda('onda1', 11, '#f5f5f7'); onda('onda2', 11, '#f5f5f7');
+
+/* personas reales marcadas como clonadas */
+const voces = ['Mujer · neutral', 'Hombre · disgusto', 'Mujer · miedo', 'Mujer · tristeza', 'El autor'];
+$('gente').innerHTML = voces.map(v => `<div><svg viewBox="0 0 100 110" aria-hidden="true">
+  <circle cx="50" cy="34" r="22" fill="#1d1d1f"/><path d="M12 110 C12 74 30 62 50 62 C70 62 88 74 88 110Z" fill="#1d1d1f"/>
+  <circle cx="82" cy="20" r="15" fill="#ff3b30"/><text x="82" y="26" text-anchor="middle" fill="#fff" font-size="17" font-weight="800" font-family="system-ui">!</text></svg>
+  <span>${v}</span></div>`).join('');
+
+/* demo de la consola */
+const ESC = {
+  fraude: ['Banca · solicitud de transferencia', [
+    ['agente','Banco, buenas tardes. ¿En qué le puedo ayudar?'],
+    ['cliente','Soy el titular. Necesito una transferencia urgente.', 58, [12,80]],
+    ['agente','¿Me confirma su nombre completo?'],
+    ['cliente','Roberto Méndez.', 81, [10,84]],
+    ['agente','¿A qué cuenta desea transferir?'],
+    ['cliente','A una cuenta nueva, cuarenta y cinco mil pesos. Es urgente.', 93, [18,74], 'No autorizar solo por voz. Enviar código de verificación a la app.']]],
+  frustracion: ['Telecom · falla en el servicio', [
+    ['agente','Gracias por llamar. ¿En qué le ayudo?'],
+    ['cliente','Llevo tres días sin internet y ya reporté dos veces.', 6, [48,40]],
+    ['agente','Lamento la situación. Reviso su folio.'],
+    ['cliente','Siempre me dicen lo mismo y nadie viene.', 5, [71,20]],
+    ['agente','Voy a validar la visita técnica.'],
+    ['cliente','Si hoy no lo resuelven, cancelo el servicio.', 7, [89,6], 'Riesgo de cancelación. Escalar a supervisor y ofrecer visita prioritaria.']]],
+  normal: ['Seguros · consulta de póliza', [
+    ['agente','Aseguradora, buenos días. ¿En qué le apoyo?'],
+    ['cliente','Quiero saber cuándo se renueva mi póliza.', 4, [6,86]],
+    ['agente','El 15 del próximo mes.'],
+    ['cliente','Perfecto. ¿Puedo pagar en línea?', 3, [4,82]],
+    ['agente','Sí, desde la app.'],
+    ['cliente','Excelente, muy amable.', 3, [3,72], 'Voz humana y cliente tranquilo. Ninguna acción.']]]
+};
+let tm = [];
+const med = (k, v, c) => { $('m-' + k).style.width = v + '%'; $('m-' + k).style.background = c; $('v-' + k).textContent = v + '%'; };
+function semaforo(r, f){
+  const e = $('sem');
+  if (r >= 80) { e.className = 'semaforo rojo'; e.textContent = 'Posible voz sintética'; }
+  else if (f >= 70) { e.className = 'semaforo ambar'; e.textContent = 'Cliente frustrado'; }
+  else if (r >= 50 || f >= 45) { e.className = 'semaforo ambar'; e.textContent = 'En observación'; }
+  else { e.className = 'semaforo verde'; e.textContent = 'Todo en orden'; }
+}
+function jugar(nombre){
+  tm.forEach(clearTimeout); tm = [];
+  const [titulo, eventos] = ESC[nombre];
+  $('d-titulo').textContent = 'Consola del agente · ' + titulo;
+  $('trans').innerHTML = ''; $('sem').className = 'semaforo'; $('sem').textContent = 'Escuchando al cliente';
+  ['voz','fru','neu'].forEach(k => { $('m-' + k).style.width = 0; $('v-' + k).textContent = '–'; });
+  $('sug').textContent = 'Las sugerencias aparecen aquí.';
+  eventos.forEach((ev, k) => tm.push(setTimeout(() => {
+    const d = document.createElement('div'); d.className = 'msg ' + ev[0];
+    const q = document.createElement('small'); q.textContent = ev[0] === 'agente' ? 'Agente' : 'Cliente · analizado';
+    d.append(q, document.createTextNode(ev[1])); $('trans').append(d); $('trans').scrollTop = $('trans').scrollHeight;
+    if (ev[0] === 'cliente') tm.push(setTimeout(() => {
+      med('voz', ev[2], ev[2] >= 80 ? 'var(--rojo)' : ev[2] >= 50 ? 'var(--ambar)' : 'var(--verde)');
+      med('fru', ev[3][0], ev[3][0] >= 70 ? 'var(--rojo)' : 'var(--gris)');
+      med('neu', ev[3][1], 'var(--azul)');
+      semaforo(ev[2], ev[3][0]);
+      if (ev[4]) $('sug').textContent = ev[4];
+    }, 500));
+  }, 1500 * k + 200)));
+}
+document.querySelectorAll('[data-esc]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-esc]').forEach(x => x.classList.toggle('prim', x === b)); jugar(b.dataset.esc);
+}));
+ir((parseInt(location.hash.slice(1)) || 1) - 1);
+}
+</script>
+</body>
+</html>
